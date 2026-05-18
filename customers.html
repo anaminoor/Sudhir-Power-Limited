@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Sudhir Power | Customers</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="icon" type="image/png" href="4.png">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .site-gallery {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 0;
+      border: 1px solid var(--border);
+    }
+    .site-card {
+      position: relative; overflow: hidden; cursor: default;
+      min-height: 220px; display: flex; align-items: flex-end;
+      background: var(--navy);
+    }
+    .site-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .6; transition: transform .4s ease, opacity .4s; }
+    .site-card:hover img { transform: scale(1.05); opacity: .45; }
+    .site-card-info { position: relative; z-index: 1; padding: 18px 20px; width: 100%; background: linear-gradient(0deg, rgba(10,31,92,.85) 0%, transparent 100%); }
+    .site-card-kva { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 800; color: var(--accent); line-height: 1; }
+    .site-card-name { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: .04em; margin: 2px 0 4px; }
+    .site-card-loc { font-size: 12px; color: rgba(255,255,255,.6); font-weight: 300; }
+
+    .rating-summary { display: grid; grid-template-columns: auto 1fr; gap: 40px; align-items: center; background: var(--navy); padding: 40px 56px; }
+    .rs-big { text-align: center; }
+    .rs-num { font-family: 'Barlow Condensed', sans-serif; font-size: 80px; font-weight: 800; color: #fff; line-height: 1; }
+    .rs-stars { color: var(--gold); font-size: 22px; letter-spacing: 3px; margin: 8px 0 6px; }
+    .rs-sub { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.4); }
+    .rs-bars { flex: 1; }
+    .rs-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .rs-label { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; color: rgba(255,255,255,.6); width: 60px; text-align: right; white-space: nowrap; }
+    .rs-track { flex: 1; height: 6px; background: rgba(255,255,255,.1); border-radius: 3px; overflow: hidden; }
+    .rs-fill { height: 100%; background: var(--gold); border-radius: 3px; transition: width 1.2s ease; width: 0; }
+    .rs-count { font-family: 'Barlow Condensed', sans-serif; font-size: 12px; color: rgba(255,255,255,.4); width: 32px; }
+
+    @media(max-width:800px){
+      .site-gallery{grid-template-columns:1fr 1fr;}
+      .rating-summary{grid-template-columns:1fr;gap:24px;padding:32px 20px;}
+    }
+    @media(max-width:480px){ .site-gallery{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+
+<nav>
+  <img src="3.png" alt="Sudhir Power">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="customers.html" class="active">Customers</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="lbl">Trusted Across India</div>
+  <h1>Our Customers</h1>
+  <p class="ph-sub">5,000+ installations across healthcare, industry, infrastructure, and commercial sectors.</p>
+  <div class="ph-bar"></div>
+</div>
+
+<!-- Customer Satisfaction Rating -->
+<div class="rating-summary">
+  <div class="rs-big">
+    <div class="rs-num">4.8</div>
+    <div class="rs-stars">★★★★★</div>
+    <div class="rs-sub">Customer Rating</div>
+  </div>
+  <div class="rs-bars">
+    <div class="rs-row"><span class="rs-label">5 Stars</span><div class="rs-track"><div class="rs-fill" data-width="88"></div></div><span class="rs-count">88%</span></div>
+    <div class="rs-row"><span class="rs-label">4 Stars</span><div class="rs-track"><div class="rs-fill" data-width="9"></div></div><span class="rs-count">9%</span></div>
+    <div class="rs-row"><span class="rs-label">3 Stars</span><div class="rs-track"><div class="rs-fill" data-width="2"></div></div><span class="rs-count">2%</span></div>
+    <div class="rs-row"><span class="rs-label">2 Stars</span><div class="rs-track"><div class="rs-fill" data-width="1"></div></div><span class="rs-count">1%</span></div>
+    <div class="rs-row"><span class="rs-label">1 Star</span><div class="rs-track"><div class="rs-fill" data-width="0"></div></div><span class="rs-count">0%</span></div>
+  </div>
+</div>
+
+<!-- Marquee -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span>AIIMS Delhi</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Fortis Healthcare</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Infosys Campus</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>DLF Limited</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>NTPC Power Grid</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Hero MotoCorp</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Indian Railways</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>L&amp;T Construction</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Maruti Suzuki</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Tata Projects</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Max Hospitals</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Godrej Properties</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>AIIMS Delhi</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Fortis Healthcare</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Infosys Campus</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>DLF Limited</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>NTPC Power Grid</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Hero MotoCorp</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Indian Railways</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>L&amp;T Construction</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Maruti Suzuki</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Tata Projects</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Max Hospitals</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Godrej Properties</div>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<div class="sec">
+  <div class="sec-hd reveal">
+    <div class="lbl">What Our Customers Say</div>
+    <h2>Real Feedback, Real Results</h2>
+    <div class="bar" style="margin:12px auto 0;"></div>
+  </div>
+  <div class="testimonial-grid">
+    <div class="testimonial-card reveal">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-text">We installed a 500 kVA Sudhir genset at our manufacturing plant in Manesar. It has been running flawlessly for over two years — zero unplanned downtime. The after-sales support from the Gurugram team is excellent.</p>
+      <div class="tc-author">
+        <div class="tc-avatar">RK</div>
+        <div><div class="tc-name">Rajesh Kumar</div><div class="tc-role">Plant Head, Maruti Suzuki Vendor Unit, Manesar</div></div>
+        <div class="tc-badge"><span class="badge green">500 kVA</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:.1s">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-text">Critical power backup for our ICU and OT is non-negotiable. The Sudhir 250 kVA silent unit switches over in milliseconds and operates quietly enough that patients aren't disturbed. Absolutely reliable.</p>
+      <div class="tc-author">
+        <div class="tc-avatar">PS</div>
+        <div><div class="tc-name">Dr. Priya Sharma</div><div class="tc-role">Facility Director, Fortis Hospital, Ludhiana</div></div>
+        <div class="tc-badge"><span class="badge green">250 kVA</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:.2s">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-text">We specified Sudhir Power for our new IT campus backup systems across three buildings. The CPCB-IV+ compliance was a mandate from our sustainability team and Sudhir delivered without compromise.</p>
+      <div class="tc-author">
+        <div class="tc-avatar">AM</div>
+        <div><div class="tc-name">Ankit Mehta</div><div class="tc-role">Infrastructure Lead, Infosys, Chandigarh</div></div>
+        <div class="tc-badge"><span class="badge green">3× 125 kVA</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-text">The remote monitoring feature is a game changer for us. We manage 12 gensets across different sites and can see load, fuel level, and runtime from a single dashboard. Highly recommend the SPL-100 series.</p>
+      <div class="tc-author">
+        <div class="tc-avatar">VG</div>
+        <div><div class="tc-name">Vikram Gupta</div><div class="tc-role">Operations Manager, DLF Commercial Parks, NCR</div></div>
+        <div class="tc-badge"><span class="badge">12× 100 kVA</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:.1s">
+      <div class="tc-stars">★★★★☆</div>
+      <p class="tc-text">We've been on an AMC with Sudhir Power for 3 years now. Quarterly servicing is always on time and any breakdown is attended to within 4 hours. The 1000 kVA unit at our steel plant has never let us down.</p>
+      <div class="tc-author">
+        <div class="tc-avatar">SN</div>
+        <div><div class="tc-name">Suresh Nair</div><div class="tc-role">GM – Engineering, Jindal Steel Works, Punjab</div></div>
+        <div class="tc-badge"><span class="badge gold">AMC Client</span></div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal" style="transition-delay:.2s">
+      <div class="tc-stars">★★★★★</div>
+      <p class="tc-text">As a property developer, uninterrupted power at our mall is critical for tenant satisfaction. The Sudhir 750 kVA unit handles our entire load effortlessly and the acoustic canopy keeps noise below code limits.</p>
+      <div class="tc-author">
+        <div class="tc-avatar">NB</div>
+        <div><div class="tc-name">Neha Batra</div><div class="tc-role">Director – Projects, Omaxe Malls, Chandigarh</div></div>
+        <div class="tc-badge"><span class="badge green">750 kVA</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Installation Showcase -->
+<div class="sec off">
+  <div class="sec-hd reveal">
+    <div class="lbl">Installed Across India</div>
+    <h2>Highlight Installations</h2>
+    <div class="bar" style="margin:12px auto 0;"></div>
+  </div>
+  <div class="site-gallery">
+    <div class="site-card">
+      <img src="aiims.jpeg" alt="Hospital Installation">
+      <div class="site-card-info">
+        <div class="site-card-kva">250 kVA</div>
+        <div class="site-card-name">AIIMS Trauma Centre</div>
+        <div class="site-card-loc">New Delhi, NCR</div>
+      </div>
+    </div>
+    <div class="site-card">
+      <img src="hero.avif" alt="Manufacturing Plant">
+      <div class="site-card-info">
+        <div class="site-card-kva">500 kVA</div>
+        <div class="site-card-name">Hero MotoCorp Plant</div>
+        <div class="site-card-loc">Dharuhera, Haryana</div>
+      </div>
+    </div>
+    <div class="site-card">
+      <img src="infosys.jpg" alt="IT Campus">
+      <div class="site-card-info">
+        <div class="site-card-kva">3× 125 kVA</div>
+        <div class="site-card-name">Infosys IT Campus</div>
+        <div class="site-card-loc">Chandigarh, Punjab</div>
+      </div>
+    </div>
+    <div class="site-card">
+      <img src="ntpc.jpg" alt="Data Centre">
+      <div class="site-card-info">
+        <div class="site-card-kva">1000 kVA</div>
+        <div class="site-card-name">NTPC Grid Substation</div>
+        <div class="site-card-loc">Panipat, Haryana</div>
+      </div>
+    </div>
+    <div class="site-card">
+      <img src="omaxe1.jpg" alt="Commercial Mall">
+      <div class="site-card-info">
+        <div class="site-card-kva">750 kVA</div>
+        <div class="site-card-name">Omaxe Commercial Mall</div>
+        <div class="site-card-loc">Chandigarh, Punjab</div>
+      </div>
+    </div>
+    <div class="site-card">
+      <img src="taj1.jpg" alt="Hotel Installation">
+      <div class="site-card-info">
+        <div class="site-card-kva">320 kVA</div>
+        <div class="site-card-name">Taj Hotel & Resort</div>
+        <div class="site-card-loc">Shimla, Himachal Pradesh</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Customer Stats -->
+<div class="counter-strip">
+  <div class="counter-strip-inner">
+    <div class="cs-item"><div class="cs-num" data-end="5000" data-suffix="+">5000+</div><div class="cs-label">Units Installed</div></div>
+    <div class="cs-item"><div class="cs-num" data-end="28" data-suffix="+">28+</div><div class="cs-label">States Covered</div></div>
+    <div class="cs-item"><div class="cs-num" data-end="98" data-suffix="%">98%</div><div class="cs-label">Customer Retention</div></div>
+    <div class="cs-item"><div class="cs-num" data-end="4" data-suffix="hr">4hr</div><div class="cs-label">Avg. Response Time</div></div>
+  </div>
+</div>
+
+<!-- Sector breakdown -->
+<div class="sec">
+  <div class="sec-hd reveal">
+    <div class="lbl">Industry Sectors</div>
+    <h2>Who We Power</h2>
+    <div class="bar" style="margin:12px auto 0;"></div>
+  </div>
+  <div class="install-grid">
+    <div class="install-item reveal">
+      <div class="install-kva">🏥</div>
+      <div class="install-client">Healthcare</div>
+      <div class="install-loc">Hospitals, diagnostic labs, nursing homes — critical backup.</div>
+      <div class="install-tag"><span class="badge green">CPCB-IV+</span></div>
+    </div>
+    <div class="install-item reveal" style="transition-delay:.08s">
+      <div class="install-kva">🏭</div>
+      <div class="install-client">Manufacturing</div>
+      <div class="install-loc">Auto, pharma, FMCG, textile — continuous production power.</div>
+      <div class="install-tag"><span class="badge green">320–3750 kVA</span></div>
+    </div>
+    <div class="install-item reveal" style="transition-delay:.16s">
+      <div class="install-kva">🖥️</div>
+      <div class="install-client">IT & Data Centres</div>
+      <div class="install-loc">Zero downtime backup for servers and critical infrastructure.</div>
+      <div class="install-tag"><span class="badge">AMF Ready</span></div>
+    </div>
+    <div class="install-item reveal">
+      <div class="install-kva">🏢</div>
+      <div class="install-client">Commercial Real Estate</div>
+      <div class="install-loc">Malls, office parks, mixed-use developments across India.</div>
+      <div class="install-tag"><span class="badge green">Silent Series</span></div>
+    </div>
+    <div class="install-item reveal" style="transition-delay:.08s">
+      <div class="install-kva">🏨</div>
+      <div class="install-client">Hospitality</div>
+      <div class="install-loc">Hotels and resorts requiring quiet, reliable backup power.</div>
+      <div class="install-tag"><span class="badge">Below 75 dB</span></div>
+    </div>
+    <div class="install-item reveal" style="transition-delay:.16s">
+      <div class="install-kva">🏗️</div>
+      <div class="install-client">Infrastructure</div>
+      <div class="install-loc">Railways, highways, airports, and government projects.</div>
+      <div class="install-tag"><span class="badge green">CPCB-IV+</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="cta-banner reveal">
+  <div class="lbl" style="color:rgba(255,255,255,.45);margin-bottom:10px;">Join Thousands of Satisfied Customers</div>
+  <h2>Power Your Business with Sudhir</h2>
+  <p>Speak to our sales team about the right generator configuration for your industry and load requirement.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="contact.html" class="btn">Request a Quote</a>
+    <a href="services.html" class="btn btn-out" style="border-color:rgba(255,255,255,.4);">Explore Services</a>
+  </div>
+</div>
+
+<footer>
+  <div class="ft">
+    <div class="ft-brand">
+      <img src="3.png" alt="Sudhir Power">
+      <p>Leading provider of CPCB-IV+ compliant diesel generator systems. Powering India's industries and infrastructure since decades.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Navigation</h4>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="services.html">Services</a>
+      <a href="customers.html">Customers</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="ft-col">
+      <h4>Products</h4>
+      <a href="products.html">7.5 – 63 kVA</a>
+      <a href="products.html">82.5 – 250 kVA</a>
+      <a href="products.html">320 – 750 kVA</a>
+      <a href="products.html">1000 – 3750 kVA</a>
+    </div>
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <p><a href="mailto:info@sudhirpower.com">info@sudhirpower.com</a></p>
+      <p>1800-102-7475 (Toll Free)</p>
+      <p>+91-124-4168000</p>
+      <p><a href="http://www.sudhirpower.com" target="_blank">www.sudhirpower.com</a></p>
+    </div>
+  </div>
+  <div class="fb">
+    <span>© 2026 Sudhir Power Limited. All rights reserved.</span>
+    <div class="fb-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="contact.html">Contact</a></div>
+  </div>
+</footer>
+
+<a class="sticky" href="contact.html">Contact Us</a>
+
+<script>
+// Animate rating bars on scroll
+const fills = document.querySelectorAll('.rs-fill');
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      e.target.style.width = e.target.dataset.width + '%';
+      barObserver.unobserve(e.target);
+    }
+  });
+}, {threshold: 0.3});
+fills.forEach(f => barObserver.observe(f));
+</script>
+<script src="shared.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

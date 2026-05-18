@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Sudhir Power | Services &amp; AMC</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="icon" type="image/png" href="4.png">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .amc-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .amc-card {
+      border: 2px solid var(--border); border-radius: 4px; padding: 32px 28px;
+      position: relative; transition: border-color .25s, box-shadow .25s, transform .2s;
+      display: flex; flex-direction: column;
+    }
+    .amc-card:hover { border-color: var(--accent); box-shadow: 0 8px 32px rgba(26,143,227,.12); transform: translateY(-4px); }
+    .amc-card.featured { border-color: var(--accent); background: #f0f8ff; }
+    .amc-card.featured::before { content: 'MOST POPULAR'; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #fff; font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: .12em; padding: 4px 16px; border-radius: 0 0 4px 4px; white-space: nowrap; }
+    .amc-plan { font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .amc-title { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .amc-desc { font-size: 13.5px; line-height: 1.75; color: #6a7a8e; font-weight: 300; margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); flex: 1; }
+    .amc-features { list-style: none; margin-bottom: 28px; }
+    .amc-features li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--text); font-weight: 300; line-height: 1.65; margin-bottom: 10px; }
+    .amc-features li::before { content: '✓'; color: var(--green); font-weight: 700; font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+    .amc-cta { width: 100%; text-align: center; display: block; }
+
+    @media(max-width:900px){ .amc-cards{grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+
+<nav>
+  <img src="3.png" alt="Sudhir Power">
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="customers.html">Customers</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="lbl">After-Sales Excellence</div>
+  <h1>Services &amp; Support</h1>
+  <p class="ph-sub">Comprehensive maintenance, AMC plans, and 24/7 technical support across India.</p>
+  <div class="ph-bar"></div>
+</div>
+
+<!-- Services overview grid -->
+<div class="sec">
+  <div class="sec-hd reveal">
+    <div class="lbl">What We Offer</div>
+    <h2>End-to-End Generator Services</h2>
+    <div class="bar" style="margin:12px auto 0;"></div>
+  </div>
+  <div class="service-hero-grid">
+    <div class="sh-item reveal">
+      <div class="sh-icon">🔧</div>
+      <h3>Installation &amp; Commissioning</h3>
+      <p>Expert installation by certified engineers, with full commissioning, load testing, and documentation — ensuring your genset is operational from day one.</p>
+    </div>
+    <div class="sh-item reveal" style="transition-delay:.1s">
+      <div class="sh-icon">📋</div>
+      <h3>Annual Maintenance Contracts</h3>
+      <p>Structured AMC plans covering scheduled servicing, genuine parts replacement, oil &amp; filter changes, and priority breakdown response — tailored to your operation.</p>
+    </div>
+    <div class="sh-item reveal" style="transition-delay:.2s">
+      <div class="sh-icon">🚨</div>
+      <h3>Breakdown &amp; Emergency Support</h3>
+      <p>24/7 breakdown support with a guaranteed 4-hour response time for AMC clients. Our pan-India service network means help is never far away.</p>
+    </div>
+    <div class="sh-item reveal" style="transition-delay:.1s">
+      <div class="sh-icon">📡</div>
+      <h3>Remote Monitoring Setup</h3>
+      <p>IoT-based monitoring installation and configuration for select models — giving you real-time visibility of load, fuel, runtime, and fault alerts.</p>
+    </div>
+    <div class="sh-item reveal" style="transition-delay:.2s">
+      <div class="sh-icon">⚙️</div>
+      <h3>Overhauling &amp; Refurbishment</h3>
+      <p>Major engine overhauls, alternator rewinding, control panel upgrades, and full refurbishment services to extend genset life significantly.</p>
+    </div>
+    <div class="sh-item reveal" style="transition-delay:.3s">
+      <div class="sh-icon">🎓</div>
+      <h3>Operator Training</h3>
+      <p>Hands-on training programs for your in-house operators covering startup/shutdown procedures, fault identification, and basic preventive maintenance.</p>
+    </div>
+  </div>
+</div>
+
+<!-- AMC Plans -->
+<div class="sec off">
+  <div class="sec-hd reveal">
+    <div class="lbl">Maintenance Plans</div>
+    <h2>Annual Maintenance Contracts</h2>
+    <div class="bar" style="margin:12px auto 0;"></div>
+  </div>
+  <div class="amc-cards">
+    <div class="amc-card reveal">
+      <div class="amc-plan">Basic</div>
+      <div class="amc-title">Preventive AMC</div>
+      <p class="amc-desc">Ideal for smaller installations with in-house operators. Covers scheduled servicing visits with genuine parts and basic health checks.</p>
+      <ul class="amc-features">
+        <li>2 scheduled services per year</li>
+        <li>Oil &amp; filter change (parts included)</li>
+        <li>Battery &amp; coolant check</li>
+        <li>Basic parameter log report</li>
+        <li>Telephone support</li>
+      </ul>
+      <a href="contact.html" class="btn amc-cta btn-outline-navy">Enquire Now</a>
+    </div>
+    <div class="amc-card featured reveal" style="transition-delay:.1s">
+      <div class="amc-plan">Comprehensive</div>
+      <div class="amc-title">Full Coverage AMC</div>
+      <p class="amc-desc">Our most popular plan for commercial and industrial clients. Comprehensive coverage with priority support and all parts included.</p>
+      <ul class="amc-features">
+        <li>4 scheduled services per year</li>
+        <li>All genuine parts &amp; consumables</li>
+        <li>Priority 4-hour breakdown response</li>
+        <li>Load bank testing annually</li>
+        <li>Remote monitoring dashboard</li>
+        <li>Dedicated service engineer</li>
+      </ul>
+      <a href="contact.html" class="btn amc-cta">Enquire Now</a>
+    </div>
+    <div class="amc-card reveal" style="transition-delay:.2s">
+      <div class="amc-plan">Premium</div>
+      <div class="amc-title">Mission Critical AMC</div>
+      <p class="amc-desc">For hospitals, data centres, and critical facilities where any downtime is unacceptable. Includes a dedicated service team and SLA guarantees.</p>
+      <ul class="amc-features">
+        <li>6 scheduled services per year</li>
+        <li>All parts, oil &amp; consumables</li>
+        <li>2-hour guaranteed breakdown response</li>
+        <li>On-site spare parts inventory</li>
+        <li>24/7 remote monitoring &amp; alerts</li>
+        <li>Dedicated service team</li>
+        <li>Uptime SLA guarantee</li>
+      </ul>
+      <a href="contact.html" class="btn amc-cta btn-navy">Enquire Now</a>
+    </div>
+  </div>
+</div>
+
+<!-- AMC comparison table -->
+<div class="sec">
+  <div class="sec-hd reveal">
+    <div class="lbl">Plan Comparison</div>
+    <h2>Feature Comparison</h2>
+    <div class="bar" style="margin:12px auto 0;"></div>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="amc-table reveal">
+      <thead>
+        <tr><th>Feature</th><th>Preventive AMC</th><th>Full Coverage AMC</th><th>Mission Critical AMC</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Scheduled Visits / Year</td><td>2</td><td>4</td><td>6</td></tr>
+        <tr><td>Genuine Spare Parts</td><td>Labour only</td><td><span class="check">✓</span> Included</td><td><span class="check">✓</span> Included</td></tr>
+        <tr><td>Oil &amp; Filter Change</td><td><span class="check">✓</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Breakdown Response</td><td>Best effort</td><td>4 hours</td><td>2 hours</td></tr>
+        <tr><td>Remote Monitoring</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span> 24/7</td></tr>
+        <tr><td>Load Bank Testing</td><td><span class="dash">—</span></td><td>Annual</td><td>Bi-annual</td></tr>
+        <tr><td>On-Site Spare Inventory</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Dedicated Engineer</td><td><span class="dash">—</span></td><td><span class="check">✓</span></td><td><span class="check">✓</span></td></tr>
+        <tr><td>Uptime SLA</td><td><span class="dash">—</span></td><td><span class="dash">—</span></td><td><span class="check">✓</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Service process -->
+<div class="sec off">
+  <div class="sec-hd reveal">
+    <div class="lbl">How It Works</div>
+    <h2>Our Service Process</h2>
+    <div class="bar" style="margin:12px auto 0;"></div>
+    <p style="color:#6a7a8e;font-size:15px;font-weight:300;margin-top:14px;max-width:560px;margin-left:auto;margin-right:auto;">From enquiry to long-term support — a structured process that keeps your power running.</p>
+  </div>
+  <div class="process-steps reveal" style="margin-top:48px;">
+    <div class="ps-item">
+      <div class="ps-num">1</div>
+      <h4>Assessment</h4>
+      <p>Our engineers conduct a site assessment to understand your load requirements, installation conditions, and compliance needs.</p>
+    </div>
+    <div class="ps-item">
+      <div class="ps-num">2</div>
+      <h4>Recommendation</h4>
+      <p>We recommend the right genset model, kVA size, and AMC plan based on your specific industry and uptime requirements.</p>
+    </div>
+    <div class="ps-item">
+      <div class="ps-num">3</div>
+      <h4>Installation</h4>
+      <p>Certified installation by our team — including civil work coordination, cabling, AMF panel connection, and load testing.</p>
+    </div>
+    <div class="ps-item">
+      <div class="ps-num">4</div>
+      <h4>Ongoing Support</h4>
+      <p>Regular scheduled servicing, remote monitoring, and a dedicated helpline ensure your generator remains in peak condition.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Contact support -->
+<div class="two reveal-left">
+  <img src="2.jpg" alt="Service Team">
+  <div class="col">
+    <div class="lbl">Reach Our Service Team</div>
+    <h2>24/7 Technical Support</h2>
+    <div class="bar" style="margin-bottom:20px;"></div>
+    <p>Our service helpline is staffed round the clock. For AMC customers, we guarantee a response within 4 hours — and 2 hours for Mission Critical clients anywhere in our service network.</p>
+    <p>You can also reach us for spare parts, technical documentation, operator manuals, and compliance certificates for your installed units.</p>
+    <div style="background:var(--off);border:1px solid var(--border);padding:20px 22px;border-radius:2px;margin-top:8px;">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;">Service Helpline</div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:800;color:var(--navy);">1800-102-7475</div>
+      <div style="font-size:13px;color:#888;font-weight:300;margin-top:4px;">Toll Free · 24 Hours · 7 Days a Week</div>
+    </div>
+    <a href="contact.html" class="btn" style="align-self:flex-start;margin-top:20px;">Log a Service Request</a>
+  </div>
+</div>
+
+<div class="cta-banner reveal">
+  <div class="lbl" style="color:rgba(255,255,255,.45);margin-bottom:10px;">Protect Your Investment</div>
+  <h2>Sign Up for an AMC Today</h2>
+  <p>Our AMC clients enjoy 40% lower maintenance costs and 98% uptime on average. Let's keep your power on.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="contact.html" class="btn">Get AMC Quote</a>
+    <a href="contact.html" class="btn btn-out" style="border-color:rgba(255,255,255,.4);">Call 1800-102-7475</a>
+  </div>
+</div>
+
+<footer>
+  <div class="ft">
+    <div class="ft-brand">
+      <img src="3.png" alt="Sudhir Power">
+      <p>Leading provider of CPCB-IV+ compliant diesel generator systems. Powering India's industries and infrastructure since decades.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Navigation</h4>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="services.html">Services</a>
+      <a href="customers.html">Customers</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="ft-col">
+      <h4>Services</h4>
+      <a href="services.html">Installation</a>
+      <a href="services.html">AMC Plans</a>
+      <a href="services.html">Emergency Support</a>
+      <a href="services.html">Remote Monitoring</a>
+    </div>
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <p><a href="mailto:info@sudhirpower.com">info@sudhirpower.com</a></p>
+      <p>1800-102-7475 (Toll Free)</p>
+      <p>+91-124-4168000</p>
+      <p><a href="http://www.sudhirpower.com" target="_blank">www.sudhirpower.com</a></p>
+    </div>
+  </div>
+  <div class="fb">
+    <span>© 2026 Sudhir Power Limited. All rights reserved.</span>
+    <div class="fb-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="contact.html">Contact</a></div>
+  </div>
+</footer>
+
+<a class="sticky" href="contact.html">Contact Us</a>
+
+<script src="shared.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

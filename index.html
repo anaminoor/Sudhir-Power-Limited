@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Sudhir Power | Home</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="icon" type="image/png" href="4.png">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .hero{height:92vh;margin-top:67px;background:linear-gradient(120deg,rgba(10,31,92,.94) 50%,rgba(26,143,227,.38)),url('1.jpg') center/cover no-repeat;display:flex;align-items:center;padding:0 56px;position:relative;overflow:hidden;}
+    .hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--gold),var(--accent));}
+    .hero-label{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+    .hero-label::before{content:'';display:block;width:32px;height:2px;background:var(--gold);}
+    .hero h1{font-size:72px;margin-bottom:20px;}
+    .hero h1 span{color:var(--accent);}
+    .hero p{font-size:17px;color:rgba(255,255,255,.8);line-height:1.8;font-weight:300;max-width:560px;margin-bottom:28px;}
+    .hero-badges{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;}
+    .hero-badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.9);font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:2px;}
+    .hero-scroll{position:absolute;bottom:32px;left:56px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:10px;}
+    .hero-scroll::after{content:'';display:block;width:40px;height:1px;background:rgba(255,255,255,.2);}
+    .use-strip{background:var(--off);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+    .use-strip-inner{display:flex;overflow-x:auto;scrollbar-width:none;}
+    .use-strip-inner::-webkit-scrollbar{display:none;}
+    .use-item{flex-shrink:0;padding:18px 30px;border-right:1px solid var(--border);display:flex;align-items:center;gap:10px;transition:background .2s;cursor:default;}
+    .use-item:hover{background:var(--hover-blue);}
+    .use-item span.use-lbl{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--navy);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;}
+    .use-icon{font-size:18px;}
+    @media(max-width:800px){.hero{padding:0 22px;}.hero h1{font-size:40px;}.hero-scroll{display:none;}}
+  </style>
+</head>
+<body>
+<div id="scroll-progress"></div>
+<nav>
+  <img src="3.png" alt="Sudhir Power">
+  <ul>
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="customers.html">Customers</a></li>
+    <li><a href="team.html">Team</a></li>
+    <li><a href="contact.html">Contact</a></li>
+    <li><a href="contact.html" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+<div class="hero">
+  <div>
+    <div class="hero-label">India's Most Trusted Generator Manufacturer</div>
+    <h1>Powering<br>India's <span>Future</span></h1>
+    <p>Reliable, clean, and CPCB-IV+ compliant diesel generator sets for industries, hospitals, data centres, and commercial infrastructure across India.</p>
+    <div class="hero-badges">
+      <div class="hero-badge">&#9889; CPCB-IV+ Certified</div>
+      <div class="hero-badge">&#128295; Cummins Powered</div>
+      <div class="hero-badge">&#128263; Silent &lt; 75 dB</div>
+      <div class="hero-badge">&#128225; Remote Monitoring</div>
+    </div>
+    <a href="products.html" class="btn">View Products</a>
+    <a href="contact.html" class="btn btn-out">Get a Quote</a>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</div>
+<div class="stats">
+  <div class="stat"><div class="stat-n" id="s1">3750</div><div class="stat-l">Max kVA Output</div></div>
+  <div class="stat"><div class="stat-n" id="s2">40</div><div class="stat-l">Years Experience</div></div>
+  <div class="stat"><div class="stat-n" id="s3">5000</div><div class="stat-l">Units Installed</div></div>
+  <div class="stat"><div class="stat-n" id="s4">100</div><div class="stat-l">CPCB-IV+ Certified</div></div>
+</div>
+<div class="use-strip">
+  <div class="use-strip-inner">
+    <div class="use-item"><span class="use-icon">&#127973;</span><span class="use-lbl">Hospitals</span></div>
+    <div class="use-item"><span class="use-icon">&#127981;</span><span class="use-lbl">Manufacturing</span></div>
+    <div class="use-item"><span class="use-icon">&#128421;</span><span class="use-lbl">Data Centres</span></div>
+    <div class="use-item"><span class="use-icon">&#127959;</span><span class="use-lbl">Construction</span></div>
+    <div class="use-item"><span class="use-icon">&#127970;</span><span class="use-lbl">Commercial Real Estate</span></div>
+    <div class="use-item"><span class="use-icon">&#128722;</span><span class="use-lbl">Retail &amp; Malls</span></div>
+    <div class="use-item"><span class="use-icon">&#127976;</span><span class="use-lbl">Hospitality</span></div>
+    <div class="use-item"><span class="use-icon">&#9875;</span><span class="use-lbl">Infrastructure</span></div>
+    <div class="use-item"><span class="use-icon">&#127891;</span><span class="use-lbl">Education</span></div>
+  </div>
+</div>
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span>AIIMS Delhi</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Fortis Healthcare</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Infosys Campus</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>DLF Limited</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>NTPC Power Grid</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Hero MotoCorp</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Indian Railways</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>L&amp;T Construction</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Maruti Suzuki</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Tata Projects</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>AIIMS Delhi</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Fortis Healthcare</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Infosys Campus</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>DLF Limited</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>NTPC Power Grid</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Hero MotoCorp</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Indian Railways</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>L&amp;T Construction</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Maruti Suzuki</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Tata Projects</div>
+  </div>
+</div>
+<div class="two">
+  <img src="2.jpg" alt="Manufacturing" class="reveal-left">
+  <div class="col reveal-right">
+    <div class="lbl">About Sudhir Power</div>
+    <h2>Trusted Power Generation Since Decades</h2>
+    <div class="bar" style="margin-bottom:20px;"></div>
+    <p>Sudhir Power Limited is among India's most trusted names in power generation. Our manufacturing excellence, combined with Cummins engine partnerships, ensures every unit meets the highest standards of quality and compliance.</p>
+    <p>Our CPCB-IV+ gensets are engineered with advanced Electronic Control Units, high-pressure fuel systems, and acoustic enclosures — delivering power that is clean, quiet, and dependable.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;">
+      <a href="products.html" class="btn">Our Products</a>
+      <a href="customers.html" class="btn btn-outline-navy">Customer Stories</a>
+    </div>
+  </div>
+</div>
+<div class="sec off">
+  <div class="sec-hd reveal">
+    <div class="lbl">Why Sudhir Power</div>
+    <h2>Built for Performance. Engineered to Comply.</h2>
+    <div class="bar" style="margin:12px auto 0;"></div>
+  </div>
+  <div class="grid4">
+    <div class="gc reveal"><div class="gc-icon">&#9889;</div><h3>CPCB-IV+ Certified</h3><p>Every unit fully complies with the latest Central Pollution Control Board emission norms.</p></div>
+    <div class="gc reveal" style="transition-delay:.1s"><div class="gc-icon">&#128295;</div><h3>Cummins Powered</h3><p>Powered by Cummins engines — globally recognised for durability and fuel efficiency.</p></div>
+    <div class="gc reveal" style="transition-delay:.2s"><div class="gc-icon">&#128263;</div><h3>Silent Canopy</h3><p>Acoustic enclosures engineered below 75 dB(A) — safe for hospitals and urban environments.</p></div>
+    <div class="gc reveal" style="transition-delay:.3s"><div class="gc-icon">&#127758;</div><h3>Pan-India Support</h3><p>Nationwide AMC and service network ensures minimal downtime, wherever you operate.</p></div>
+    <div class="gc reveal" style="transition-delay:.1s"><div class="gc-icon">&#128225;</div><h3>Remote Monitoring</h3><p>IoT-based real-time monitoring on select models — track performance from anywhere.</p></div>
+    <div class="gc reveal" style="transition-delay:.2s"><div class="gc-icon">&#9881;</div><h3>Auto-Start AMF</h3><p>Automatic Mains Failure panel provides seamless switchover with zero manual intervention.</p></div>
+    <div class="gc reveal" style="transition-delay:.3s"><div class="gc-icon">&#128737;</div><h3>Multi-Layer Protection</h3><p>Over-voltage, under-voltage, high temperature, and low-oil-pressure shutdown systems standard.</p></div>
+    <div class="gc reveal" style="transition-delay:.4s"><div class="gc-icon">&#128203;</div><h3>AMC Plans Available</h3><p>Comprehensive Annual Maintenance Contracts keeping your genset in peak condition year-round.</p></div>
+  </div>
+</div>
+<div class="two">
+  <div class="col reveal-left">
+    <div class="lbl">Our Commitment</div>
+    <h2>Clean Energy. Responsible Power.</h2>
+    <div class="bar" style="margin-bottom:20px;"></div>
+    <p>We believe reliable power need not come at the cost of the environment. Our CPCB-IV+ range significantly reduces PM and NOx emissions across India's growing cities.</p>
+    <p>With a range of 7.5 kVA to 3750 kVA, Sudhir Power has a solution for every scale — from a neighbourhood clinic to a large industrial complex.</p>
+    <a href="services.html" class="btn" style="align-self:flex-start;margin-top:8px;">Our Services &amp; AMC</a>
+  </div>
+  <img src="1.jpg" alt="CPCB IV+ Generator" class="reveal-right">
+</div>
+<div class="cta-banner reveal">
+  <div class="lbl" style="color:rgba(255,255,255,.45);margin-bottom:10px;">Ready to Power Up?</div>
+  <h2>Get the Right Generator for Your Need</h2>
+  <p>Our sales team will help you select the ideal kVA range, compliance level, and configuration for your application.</p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+    <a href="contact.html" class="btn">Request a Quote</a>
+    <a href="customers.html" class="btn btn-out" style="border-color:rgba(255,255,255,.4);">View Customer Stories</a>
+  </div>
+</div>
+<footer>
+  <div class="ft">
+    <div class="ft-brand">
+      <img src="3.png" alt="Sudhir Power">
+      <p>Leading provider of CPCB-IV+ compliant diesel generator systems. Powering India's industries and infrastructure since decades.</p>
+    </div>
+    <div class="ft-col">
+      <h4>Navigation</h4>
+      <a href="index.html">Home</a>
+      <a href="products.html">Products</a>
+      <a href="services.html">Services</a>
+      <a href="customers.html">Customers</a>
+      <a href="team.html">Team</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="ft-col">
+      <h4>Products</h4>
+      <a href="products.html">7.5 – 63 kVA</a>
+      <a href="products.html">82.5 – 250 kVA</a>
+      <a href="products.html">320 – 750 kVA</a>
+      <a href="products.html">1000 – 3750 kVA</a>
+    </div>
+    <div class="ft-col">
+      <h4>Contact</h4>
+      <p><a href="mailto:info@sudhirpower.com">info@sudhirpower.com</a></p>
+      <p>1800-102-7475 (Toll Free)</p>
+      <p>+91-124-4168000</p>
+      <p><a href="http://www.sudhirpower.com" target="_blank">www.sudhirpower.com</a></p>
+    </div>
+  </div>
+  <div class="fb">
+    <span>&#169; 2026 Sudhir Power Limited. All rights reserved.</span>
+    <div class="fb-links"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="contact.html">Contact</a></div>
+  </div>
+</footer>
+<a class="sticky" href="contact.html">Contact Us</a>
+<script>
+const statDefs=[{id:'s1',end:3750,suffix:''},{id:'s2',end:40,suffix:'+'},{id:'s3',end:5000,suffix:'+'},{id:'s4',end:100,suffix:'%'}];
+statDefs.forEach(({id,end,suffix})=>{const el=document.getElementById(id);let count=0;const step=Math.ceil(end/60);
+const t=setInterval(()=>{count=Math.min(count+step,end);el.textContent=count.toLocaleString()+suffix;if(count>=end)clearInterval(t);},20);});
+</script>
+<script src="shared.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>
