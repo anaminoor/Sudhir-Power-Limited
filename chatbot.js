@@ -14,7 +14,7 @@ Key facts:
 
 Answer questions about products, specifications, pricing enquiries, service, AMC, and compliance. Be helpful, concise, and professional. For pricing, direct customers to contact the sales team.`;
 
-  const SESSION_KEY = 'sp_groq_key';
+  const GROQ_API_KEY = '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';
   const GROQ_MODEL  = 'llama-3.1-8b-instant'; // Current active free model on Groq
 
   const style = document.createElement('style');
@@ -72,32 +72,7 @@ Answer questions about products, specifications, pricing enquiries, service, AMC
     }
     #sp-chat-send:hover { background: steelblue; }
     #sp-chat-send:disabled { background: lightsteelblue; cursor: not-allowed; }
-    #sp-apikey-modal {
-      position: fixed; inset: 0; z-index: 99999;
-      background: rgba(0,0,51,.55); display: flex; align-items: center; justify-content: center;
-    }
-    #sp-apikey-box {
-      background: #fff; border-radius: 8px; padding: 32px 28px; width: 340px;
-      box-shadow: 0 12px 48px rgba(0,0,51,.22); font-family: 'Source Serif 4', serif;
-    }
-    #sp-apikey-box h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 800; color: navy; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .06em; }
-    #sp-apikey-box p { font-size: 13px; color: #6a7a8e; line-height: 1.7; margin: 0 0 6px; font-weight: 300; }
-    #sp-apikey-box a { color: dodgerblue; }
-    #sp-apikey-steps { font-size: 12.5px; color: #555; font-weight: 300; line-height: 2.1; margin: 0 0 16px; padding-left: 18px; }
-    #sp-apikey-input {
-      width: 100%; box-sizing: border-box; padding: 10px 12px;
-      border: 1px solid lavender; border-radius: 4px; font-size: 13px;
-      font-family: 'Source Serif 4', serif; color: darkslategray; outline: none;
-      margin-bottom: 14px; transition: border-color .2s;
-    }
-    #sp-apikey-input:focus { border-color: dodgerblue; }
-    #sp-apikey-save {
-      width: 100%; padding: 11px; background: dodgerblue; color: #fff; border: none;
-      border-radius: 4px; cursor: pointer; font-family: 'Barlow Condensed', sans-serif;
-      font-weight: 700; font-size: 13px; letter-spacing: .06em; text-transform: uppercase;
-    }
-    #sp-apikey-save:hover { background: steelblue; }
-    #sp-apikey-err { font-size: 12px; color: crimson; margin-top: 8px; display: none; }
+
     @media (max-width: 480px) {
       #sp-chat-window { width: calc(100vw - 32px); right: 16px; }
       #sp-apikey-box { width: calc(100vw - 48px); }
@@ -105,48 +80,7 @@ Answer questions about products, specifications, pricing enquiries, service, AMC
   `;
   document.head.appendChild(style);
 
-  function getApiKey() { return sessionStorage.getItem(SESSION_KEY) || ''; }
-  function saveApiKey(key) { sessionStorage.setItem(SESSION_KEY, key.trim()); }
 
-  function showApiKeyModal(onSave, errorMsg) {
-    const existing = document.getElementById('sp-apikey-modal');
-    if (existing) existing.remove();
-    const modal = document.createElement('div');
-    modal.id = 'sp-apikey-modal';
-    modal.innerHTML = `
-      <div id="sp-apikey-box">
-        <h3>🔑 Free Groq API Key</h3>
-        <p>Groq is <strong>100% free</strong>, works in India, no credit card:</p>
-        <ol id="sp-apikey-steps">
-          <li>Go to <a href="https://console.groq.com/keys" target="_blank">console.groq.com/keys</a></li>
-          <li>Sign up / log in (free)</li>
-          <li>Click <strong>"Create API Key"</strong></li>
-          <li>Copy &amp; paste it below</li>
-        </ol>
-        <input id="sp-apikey-input" type="password" placeholder="gsk_…" autocomplete="off">
-        <button id="sp-apikey-save">Activate Chatbot</button>
-        <div id="sp-apikey-err">${errorMsg || 'Key must start with gsk_'}</div>
-      </div>
-    `;
-    document.body.appendChild(modal);
-    if (errorMsg) modal.querySelector('#sp-apikey-err').style.display = 'block';
-    const input = modal.querySelector('#sp-apikey-input');
-    const saveBtn = modal.querySelector('#sp-apikey-save');
-    const errEl = modal.querySelector('#sp-apikey-err');
-    input.focus();
-    saveBtn.addEventListener('click', () => {
-      const key = input.value.trim();
-      if (!key || !key.startsWith('gsk_')) {
-        errEl.textContent = 'Key must start with gsk_ — make sure you copied the full key.';
-        errEl.style.display = 'block'; return;
-      }
-      saveApiKey(key); modal.remove(); onSave();
-    });
-    input.addEventListener('keydown', e => {
-      if (e.key === 'Enter') saveBtn.click();
-      errEl.style.display = 'none';
-    });
-  }
 
   const btn = document.createElement('button');
   btn.id = 'sp-chat-btn'; btn.title = 'Chat with us'; btn.innerHTML = '💬';
@@ -187,7 +121,7 @@ Answer questions about products, specifications, pricing enquiries, service, AMC
 
   function toggleChat() {
     if (!isOpen) {
-      if (!getApiKey()) { showApiKeyModal(() => openChat()); } else { openChat(); }
+      openChat();
     } else {
       isOpen = false; win.classList.remove('open'); btn.innerHTML = '💬';
     }
@@ -208,8 +142,6 @@ Answer questions about products, specifications, pricing enquiries, service, AMC
   async function sendMessage() {
     const text = inputEl.value.trim();
     if (!text) return;
-    const apiKey = getApiKey();
-    if (!apiKey) { showApiKeyModal(() => {}); return; }
 
     inputEl.value = '';
     sendBtn.disabled = true;
@@ -222,7 +154,7 @@ Answer questions about products, specifications, pricing enquiries, service, AMC
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': 'Bearer ' + apiKey
+          'Authorization': 'Bearer ' + GROQ_API_KEY
         },
         body: JSON.stringify({
           model: GROQ_MODEL,
@@ -242,8 +174,7 @@ Answer questions about products, specifications, pricing enquiries, service, AMC
         const errCode = data?.error?.code || '';
         console.error('Groq error:', res.status, errMsg);
         if (res.status === 401 || errCode === 'invalid_api_key') {
-          sessionStorage.removeItem(SESSION_KEY);
-          showApiKeyModal(() => { sendBtn.disabled = false; }, 'Invalid API key — please re-enter it.');
+          addMessage('bot', 'API key error. Please contact the site administrator.');
         } else if (res.status === 429) {
           addMessage('bot', 'Rate limit reached. Please wait a few seconds and try again.');
         } else {
